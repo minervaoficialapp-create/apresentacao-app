@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Minerva — Apresentação Oficial</title>
+<link rel="icon" type="image/png" href="assets/minerva-logo-gold.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<style>
+
+
+/* =========================================================
+   SISTEMA VISUAL
+   ========================================================= */
+:root{
+  --bg:#F6F3EE; --bg2:#EEE8DF; --ink:#1D1B18; --muted:#7A736B; --gold:#A67C2E; --line:rgba(29,27,24,.12);
+  /* App (tela do celular) — tokens reais do app, tema claro */
+  --a-bg:radial-gradient(ellipse at 50% 0%,#FFFFFF 0%,#EFF2F6 45%,#E2E6ED 100%);
+  --a-card:rgba(255,255,255,.88); --a-border:rgba(18,22,33,.08); --a-ink:#161411;
+  --a-muted:rgba(22,20,17,.55); --a-gold:#AF822D; --a-goldsoft:rgba(175,130,45,.12);
+  --a-shadow:0 12px 24px -14px rgba(18,22,33,.22),0 2px 6px -2px rgba(18,22,33,.06);
+  --a-nav:rgba(255,255,255,.92);
+}
+html.dark{
+  --bg:#0F0E0D; --bg2:#191715; --ink:#F2EEE7; --muted:rgba(242,238,231,.56); --gold:#C5A059; --line:rgba(242,238,231,.14);
+  --a-bg:radial-gradient(circle at 50% 0%,#151517 0%,#0c0c0e 50%,#050505 100%);
+  --a-card:rgba(32,32,36,.72); --a-border:rgba(255,255,255,.10); --a-ink:#FFFFFF;
+  --a-muted:rgba(255,255,255,.55); --a-gold:#C5A059; --a-goldsoft:rgba(197,160,89,.14);
+  --a-shadow:0 12px 24px -12px rgba(0,0,0,.8); --a-nav:rgba(14,14,16,.94);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);overflow:hidden;transition:background-color .5s ease}
+body{font-family:'Inter',sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none;cursor:default}
+.serif{font-family:'Cormorant Garamond',serif}
+
+/* Palco 16:9 que se ajusta a qualquer projetor */
+#viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+#stage{width:1920px;height:1080px;position:relative;flex-shrink:0;transform-origin:center center}
+
+/* Slides */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s}
+.slide.active{opacity:1;visibility:visible}
+.r{opacity:0;transition:opacity .9s ease}
+.slide.active .r{opacity:1;transition-delay:calc(var(--d,0) * 110ms + 150ms)}
+
+/* Tipografia dos slides */
+.eyebrow{display:flex;align-items:center;gap:20px;font-size:15px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+.eyebrow .n{color:var(--muted);letter-spacing:.12em}
+.eyebrow .dash{width:44px;height:1px;background:var(--line)}
+.title{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:112px;line-height:1;letter-spacing:-.015em;color:var(--ink);margin:40px 0 38px}
+.title em{font-style:italic;font-weight:300;color:var(--gold)}
+.lead{font-size:26px;font-weight:300;line-height:1.6;color:var(--muted);max-width:580px}
+.keys{display:flex;gap:44px;margin-top:64px;padding-top:26px;border-top:1px solid var(--line);max-width:600px;font-size:14px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+
+/* Layout de funcionalidade: texto + celular */
+.feature{display:grid;grid-template-columns:1fr 1fr;align-items:center;height:100%;padding:0 160px 0 170px}
+.visual{position:relative;height:100%;display:flex;align-items:center;justify-content:center}
+.visual::before{content:'';position:absolute;width:660px;height:660px;border-radius:50%;background:var(--bg2);transition:background .5s}
+
+/* Rodapé discreto */
+#chrome{position:absolute;left:170px;right:160px;bottom:64px;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.24em;color:var(--muted);transition:opacity .6s}
+#chrome .brand{display:flex;align-items:center;gap:14px}
+#chrome img{width:22px;height:22px;object-fit:contain}
+#progress{position:absolute;left:0;bottom:0;height:2px;background:var(--gold);transition:width .6s ease}
+body.is-cover #chrome{opacity:0}
+
+/* =========================================================
+   CELULAR
+   ========================================================= */
+.phone{position:relative;z-index:1;width:392px;height:820px;border-radius:62px;background:#151413;padding:11px;
+  box-shadow:0 60px 100px -50px rgba(60,40,10,.45),0 24px 48px -24px rgba(0,0,0,.25),inset 0 0 0 1.5px #2C2A27}
+.scr{position:relative;width:100%;height:100%;border-radius:51px;overflow:hidden;background:var(--a-bg);color:var(--a-ink);display:flex;flex-direction:column;font-size:13px}
+.island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:112px;height:32px;border-radius:20px;background:#000;z-index:5}
+.status{height:52px;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;padding:8px 30px 0 34px;font-size:15px;font-weight:600}
+.status .ic{width:16px;height:16px}
+.status span:last-child{display:flex;gap:5px}
+.appbar{display:flex;align-items:center;justify-content:space-between;padding:6px 20px 4px;flex-shrink:0}
+.appbar .lg{display:flex;align-items:center;gap:8px;font-family:'Cormorant Garamond',serif;font-size:17px;letter-spacing:.22em}
+.appbar img{width:24px;height:24px;object-fit:contain}
+.content{flex:1;overflow:hidden;padding:10px 16px 0;display:flex;flex-direction:column;gap:12px}
+.card{background:var(--a-card);border:1px solid var(--a-border);border-radius:18px;box-shadow:var(--a-shadow);padding:14px}
+.nav{flex-shrink:0;display:flex;justify-content:space-between;padding:10px 26px 30px;border-top:1px solid var(--a-border);background:var(--a-nav)}
+.nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;color:var(--a-muted)}
+.nav .ic{width:22px;height:22px}
+.nav .on{color:var(--a-gold)}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:128px;height:5px;border-radius:3px;background:var(--a-ink);opacity:.85}
+
+.ic{width:16px;height:16px;stroke-width:1.75;flex-shrink:0}
+.gold{color:var(--a-gold)} .mut{color:var(--a-muted)}
+.row{display:flex;align-items:center;gap:8px}
+.between{display:flex;align-items:center;justify-content:space-between}
+.av{border-radius:50%;object-fit:cover;object-position:top;border:1px solid rgba(175,130,45,.4);flex-shrink:0}
+.ini{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:500;background:url(assets/avatar-bg.jpg) center/cover;border:1px solid rgba(175,130,45,.4);flex-shrink:0}
+.s10{font-size:10px}.s11{font-size:11px}.s12{font-size:12px}.s13{font-size:13px}.s14{font-size:14px}
+.w5{font-weight:500}
+.up{text-transform:uppercase;letter-spacing:.1em}
+.ph-head{padding:4px 2px 2px}
+.ph-title{font-family:'Cormorant Garamond',serif;font-size:30px;line-height:1.1}
+.ph-bar{width:28px;height:2px;border-radius:2px;background:var(--a-gold);margin-top:10px}
+.pill{border:1px solid var(--a-border);background:var(--a-card);border-radius:999px;padding:10px 14px;display:flex;align-items:center;gap:8px;color:var(--a-muted);font-size:12px}
+.chip{border:1px solid var(--a-border);background:var(--a-card);border-radius:999px;padding:6px 12px;font-size:11px;color:var(--a-muted);white-space:nowrap}
+.chip.on{background:var(--a-gold);border-color:var(--a-gold);color:#fff}
+.btn-o{border:1px solid var(--a-gold);color:var(--a-gold);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:500}
+.ibox{width:40px;height:40px;border-radius:12px;background:var(--a-goldsoft);color:var(--a-gold);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ibox .ic{width:19px;height:19px}
+
+/* =========================================================
+   ROTEIRO (fora do palco: só para a apresentadora)
+   ========================================================= */
+#notes{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);width:min(980px,92vw);background:var(--ink);color:var(--bg);
+  border-radius:16px;padding:20px 26px;font-size:17px;line-height:1.6;z-index:20;display:none;box-shadow:0 20px 50px -20px rgba(0,0,0,.4)}
+#notes.show{display:block}
+#notes .tag{font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:.55;margin-bottom:8px}
+.pause{display:inline-block;margin:0 8px 0 4px;padding:1px 9px;border-radius:999px;border:1px solid currentColor;font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.7;vertical-align:2px}
+.key{font-weight:600}
+#notes .key{color:#E2C17F}
+html.dark #notes .key{color:#8A6420}
+
+#hint{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);font-size:12px;letter-spacing:.14em;color:var(--muted);transition:opacity 1s;z-index:10;white-space:nowrap}
+#hint b{font-weight:500;color:var(--ink)}
+
+
+@page {
+  size: 1920px 1080px;
+  margin: 0;
+}
+
+* {
+  -webkit-print-color-adjust: exact !important;
+  print-color-adjust: exact !important;
+}
+
+html, body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 1920px !important;
+  height: auto !important;
+  overflow: visible !important;
+  background: #F6F3EE !important;
+}
+
+.pdf-page {
+  width: 1920px !important;
+  height: 1080px !important;
+  min-height: 1080px !important;
+  max-height: 1080px !important;
+  position: relative !important;
+  display: block !important;
+  page-break-after: always !important;
+  break-after: page !important;
+  page-break-inside: avoid !important;
+  break-inside: avoid !important;
+  overflow: hidden !important;
+  background: #F6F3EE !important;
+  box-sizing: border-box !important;
+}
+
+.r {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.page-footer {
+  position: absolute;
+  left: 170px;
+  right: 160px;
+  bottom: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  letter-spacing: .24em;
+  color: #7A736B;
+}
+.page-footer .brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.page-footer img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+</style>
+</head>
+<body>
+<div class="pdf-page">
+  <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+    <img class="r" style="--d:0;width:96px;height:96px;object-fit:contain" src="assets/minerva-logo-gold.png" alt="Minerva">
+    <div class="r eyebrow" style="--d:1;margin-top:48px">Conheça o aplicativo</div>
+    <h1 class="r serif" style="--d:2;font-weight:300;font-size:220px;line-height:.95;letter-spacing:.02em;margin:26px 0 30px">Minerva</h1>
+    <p class="r serif" style="--d:3;font-style:italic;font-weight:300;font-size:40px;color:var(--muted)">Um lugar para crescer entre mulheres que lideram.</p>
+  </div>
+</div>
+<div class="pdf-page">
+  <div class="feature">
+    <div>
+      <div class="r eyebrow" style="--d:0">Boas-vindas</div>
+      <h2 class="r title" style="--d:1">Que bom ter<br><em>você</em> aqui.</h2>
+      <p class="r lead" style="--d:2">Você já tomou a decisão de liderar. Agora encontrou a casa certa para crescer sem caminhar sozinha.</p>
+    </div>
+    <div class="r" style="--d:3;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-self:center">
+      <div class="idx">
+        <div><span>01</span>Início</div><div><span>02</span>Networking</div><div><span>03</span>Conversas</div><div><span>04</span>Comunidades</div><div><span>05</span>Agenda</div>
+      </div>
+      <div class="idx">
+        <div><span>06</span>Feed</div><div><span>07</span>Biblioteca</div><div><span>08</span>Minerva AI</div><div><span>09</span>Mentorias</div><div><span>10</span>Benefícios</div>
+      </div>
+    </div>
+  </div>
+  <style>
+    .idx div{display:flex;align-items:baseline;gap:22px;padding:20px 0;border-bottom:1px solid var(--line);font-family:'Cormorant Garamond',serif;font-size:38px;color:var(--ink)}
+    .idx span{font-family:'Inter',sans-serif;font-size:13px;letter-spacing:.14em;color:var(--gold);width:24px}
+  </style>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>02 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div class="feature">
+    <div>
+      <div class="r eyebrow" style="--d:0"><span class="n">01</span><span class="dash"></span>Início</div>
+      <h2 class="r title" style="--d:1">Tudo começa<br><em>aqui.</em></h2>
+      <p class="r lead" style="--d:2">O aplicativo não foi desenhado para roubar o seu tempo, mas para organizar o seu foco em segundos.</p>
+      <div class="r keys" style="--d:3"><span>Encontros</span><span>Conexões</span><span>Progresso</span></div>
+    </div>
+    <div class="visual r" style="--d:2">
+      <div class="phone"><div class="scr">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span><i data-lucide="signal" class="ic"></i><i data-lucide="wifi" class="ic"></i><i data-lucide="battery-full" class="ic"></i></span></div>
+        <div class="appbar"><div class="lg"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div><i data-lucide="bell" class="ic mut" style="width:20px;height:20px"></i></div>
+        <div class="content">
+          <div class="card row" style="gap:14px;padding:16px">
+            <img class="av" src="assets/beatriz.jpg" style="width:58px;height:58px" alt="">
+            <div>
+              <p class="s11 mut" style="font-weight:300">Bom dia, bem-vinda de volta</p>
+              <p class="serif" style="font-size:23px;line-height:1.15;margin-top:2px">Beatriz Vasconcelos</p>
+              <p class="row s11 gold" style="gap:6px;margin-top:5px"><i data-lucide="award" class="ic" style="width:13px;height:13px"></i>1.450 pontos <span class="mut" style="opacity:.5">|</span> Nível 4</p>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <div class="card"><i data-lucide="trending-up" class="ic gold" style="width:18px;height:18px"></i><p class="serif" style="font-size:26px;margin-top:8px">24</p><p class="s10 mut up">Networking</p></div>
+            <div class="card"><i data-lucide="calendar" class="ic gold" style="width:18px;height:18px"></i><p class="serif" style="font-size:26px;margin-top:8px">6</p><p class="s10 mut up">Eventos</p></div>
+            <div class="card"><i data-lucide="heart" class="ic gold" style="width:18px;height:18px"></i><p class="serif" style="font-size:26px;margin-top:8px">312</p><p class="s10 mut up">Curtidas totais</p></div>
+            <div class="card"><i data-lucide="award" class="ic gold" style="width:18px;height:18px"></i><p class="serif" style="font-size:26px;margin-top:8px">3</p><p class="s10 mut up">Mentorias</p></div>
+          </div>
+          <div class="between" style="margin-top:6px;align-items:flex-end">
+            <div><p class="serif" style="font-size:21px">Próximos eventos</p><p class="s11 mut">Masterclasses, jantares e encontros</p></div>
+            <span class="row s12 gold" style="gap:2px">Ver todos<i data-lucide="chevron-right" class="ic" style="width:14px;height:14px"></i></span>
+          </div>
+          <div class="card row" style="gap:14px">
+            <div style="width:50px;text-align:center;border-right:1px solid var(--a-border);padding-right:12px"><p class="serif" style="font-size:26px;line-height:1">03</p><p class="s10 gold up">Dez</p></div>
+            <div><p class="s14 w5">Jantar das Fundadoras</p><p class="row s11 mut" style="gap:4px;margin-top:3px"><i data-lucide="map-pin" class="ic" style="width:12px;height:12px"></i>São Paulo · 19h30</p></div>
+          </div>
+        </div>
+        <div class="nav"><div class="on"><i data-lucide="house" class="ic"></i>Início</div><div><i data-lucide="message-square" class="ic"></i>Feed</div><div><i data-lucide="message-circle" class="ic"></i>Chat</div><div><i data-lucide="sparkles" class="ic"></i>IA</div><div><i data-lucide="menu" class="ic"></i>Menu</div></div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>03 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div class="feature">
+    <div>
+      <div class="r eyebrow" style="--d:0"><span class="n">02</span><span class="dash"></span>Networking</div>
+      <h2 class="r title" style="--d:1">As pessoas <em>certas,</em><br>perto de você.</h2>
+      <p class="r lead" style="--d:2">A parceira de negócios, a cliente ou a fornecedora que você precisava está a um toque de distância.</p>
+      <div class="r keys" style="--d:3"><span>Setor</span><span>Cidade</span><span>Momento</span></div>
+    </div>
+    <div class="visual r" style="--d:2">
+      <div class="phone"><div class="scr">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span><i data-lucide="signal" class="ic"></i><i data-lucide="wifi" class="ic"></i><i data-lucide="battery-full" class="ic"></i></span></div>
+        <div class="content" style="padding-top:14px">
+          <div class="ph-head"><p class="ph-title">Networking</p><p class="s12 mut">Mulheres que somam com você</p><div class="ph-bar"></div></div>
+          <div class="pill"><i data-lucide="search" class="ic"></i>Buscar por nome, setor ou cidade</div>
+          <div class="row" style="gap:6px"><span class="chip on">Todas</span><span class="chip">Tecnologia</span><span class="chip">Saúde</span><span class="chip">Varejo</span></div>
+          <div class="card between">
+            <div class="row" style="gap:12px"><img class="av" src="assets/carolina.jpg" style="width:46px;height:46px" alt=""><div><p class="s14 w5">Carolina Albuquerque</p><p class="s11 mut">Fundadora · Tecnologia</p><p class="row s10 mut" style="gap:3px;margin-top:2px"><i data-lucide="map-pin" class="ic" style="width:11px;height:11px"></i>São Paulo</p></div></div>
+            <span class="btn-o">Conectar</span>
+          </div>
+          <div class="card between">
+            <div class="row" style="gap:12px"><img class="av" src="assets/giulia.jpg" style="width:46px;height:46px" alt=""><div><p class="s14 w5">Giulia Ferrari</p><p class="s11 mut">CEO · Varejo</p><p class="row s10 mut" style="gap:3px;margin-top:2px"><i data-lucide="map-pin" class="ic" style="width:11px;height:11px"></i>Curitiba</p></div></div>
+            <span class="row s11 mut" style="gap:4px"><i data-lucide="check" class="ic" style="width:13px;height:13px"></i>Conectadas</span>
+          </div>
+          <div class="card between">
+            <div class="row" style="gap:12px"><div class="ini s13" style="width:46px;height:46px">FL</div><div><p class="s14 w5">Fernanda Lima</p><p class="s11 mut">Diretora · Saúde</p><p class="row s10 mut" style="gap:3px;margin-top:2px"><i data-lucide="map-pin" class="ic" style="width:11px;height:11px"></i>Belo Horizonte</p></div></div>
+            <span class="btn-o">Conectar</span>
+          </div>
+          <div class="card between">
+            <div class="row" style="gap:12px"><div class="ini s13" style="width:46px;height:46px">MC</div><div><p class="s14 w5">Marina Costa</p><p class="s11 mut">Sócia · Serviços</p><p class="row s10 mut" style="gap:3px;margin-top:2px"><i data-lucide="map-pin" class="ic" style="width:11px;height:11px"></i>Recife</p></div></div>
+            <span class="btn-o">Conectar</span>
+          </div>
+        </div>
+        <div class="nav"><div><i data-lucide="house" class="ic"></i>Início</div><div><i data-lucide="message-square" class="ic"></i>Feed</div><div><i data-lucide="message-circle" class="ic"></i>Chat</div><div><i data-lucide="sparkles" class="ic"></i>IA</div><div class="on"><i data-lucide="menu" class="ic"></i>Menu</div></div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>04 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div class="feature">
+    <div>
+      <div class="r eyebrow" style="--d:0"><span class="n">03</span><span class="dash"></span>Conversas</div>
+      <h2 class="r title" style="--d:1">Uma conversa<br>pode <em>mudar tudo.</em></h2>
+      <p class="r lead" style="--d:2">Aqui dentro, conversa não é distração nem perda de tempo. É geração de valor e parceria estratégica.</p>
+      <div class="r keys" style="--d:3"><span>Privado</span><span>Direto</span><span>Seguro</span></div>
+    </div>
+    <div class="visual r" style="--d:2">
+      <div class="phone"><div class="scr">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span><i data-lucide="signal" class="ic"></i><i data-lucide="wifi" class="ic"></i><i data-lucide="battery-full" class="ic"></i></span></div>
+        <div class="row" style="gap:10px;padding:8px 16px 12px;border-bottom:1px solid var(--a-border)">
+          <i data-lucide="chevron-left" class="ic gold" style="width:22px;height:22px"></i>
+          <img class="av" src="assets/carolina.jpg" style="width:38px;height:38px" alt="">
+          <div><p class="s14 w5">Carolina Albuquerque</p><p class="row s11 mut" style="gap:5px"><span style="width:6px;height:6px;border-radius:50%;background:#3FA66B"></span>online</p></div>
+        </div>
+        <div class="content" style="gap:10px;padding-top:16px">
+          <p class="s10 mut up" style="text-align:center">Hoje</p>
+          <div class="card s13" style="max-width:82%;border-radius:18px 18px 18px 6px;padding:11px 14px;line-height:1.45">Oi, Beatriz! Adorei sua fala no encontro de ontem.</div>
+          <div class="card s13" style="max-width:82%;border-radius:18px 18px 18px 6px;padding:11px 14px;line-height:1.45">Vamos marcar um café para conversar sobre a parceria?</div>
+          <div class="s13" style="align-self:flex-end;max-width:82%;background:var(--a-gold);color:#fff;border-radius:18px 18px 6px 18px;padding:11px 14px;line-height:1.45">Que alegria! Vamos sim. Segunda às 10h fica bom?</div>
+          <div class="card s13" style="max-width:82%;border-radius:18px 18px 18px 6px;padding:11px 14px;line-height:1.45">Perfeito. Já te enviei o convite.</div>
+          <div class="card row" style="gap:12px;border-color:rgba(175,130,45,.35)">
+            <div class="ibox"><i data-lucide="calendar" class="ic"></i></div>
+            <div><p class="s13 w5">Café com Carolina</p><p class="s11 mut">Seg, 30 nov · 10h00</p><p class="row s10 gold" style="gap:4px;margin-top:3px"><i data-lucide="circle-check" class="ic" style="width:12px;height:12px"></i>Adicionado à sua agenda</p></div>
+          </div>
+        </div>
+        <div class="row" style="gap:8px;padding:10px 14px 30px">
+          <div class="pill" style="flex:1">Escreva uma mensagem</div>
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--a-gold);color:#fff;display:flex;align-items:center;justify-content:center"><i data-lucide="send" class="ic"></i></div>
+        </div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>05 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div class="feature">
+    <div>
+      <div class="r eyebrow" style="--d:0"><span class="n">04</span><span class="dash"></span>Comunidade</div>
+      <h2 class="r title" style="--d:1">Comunidade<br><em>Minerva.</em></h2>
+      <p class="r lead" style="--d:2">Um único grupo onde todas as integrantes se conectam, compartilham o dia a dia e trocam mensagens diretamente no chat oficial.</p>
+      <div class="r keys" style="--d:3"><span>Chat Oficial</span><span>Mensagens Fixadas</span><span>Troca Diária</span></div>
+    </div>
+    <div class="visual r" style="--d:2">
+      <div class="phone"><div class="scr">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span><i data-lucide="signal" class="ic"></i><i data-lucide="wifi" class="ic"></i><i data-lucide="battery-full" class="ic"></i></span></div>
+        
+        <!-- HEADER REAL DO CHAT DA COMUNIDADE GERAL -->
+        <div class="between" style="padding:10px 16px;border-bottom:1px solid var(--a-border);background:var(--a-card);">
+          <div class="row" style="gap:10px;">
+            <div style="width:38px;height:38px;border-radius:50%;background:#000;border:1px solid rgba(175,130,45,.4);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+              <img src="assets/minerva-logo-gold.png" alt="Minerva" style="width:24px;height:24px;object-fit:contain;">
+            </div>
+            <div>
+              <p class="s14 w5" style="line-height:1.2;">Comunidade Geral</p>
+              <p class="s11 mut" style="line-height:1;">Grupo oficial de integrantes</p>
+            </div>
+          </div>
+          <div class="row" style="gap:12px;color:var(--a-muted);">
+            <i data-lucide="search" class="ic" style="width:18px;height:18px;"></i>
+            <i data-lucide="more-vertical" class="ic" style="width:18px;height:18px;"></i>
+          </div>
+        </div>
+
+        <!-- BARRA DE MENSAGEM FIXADA (PINNED) EXATA DO APP -->
+        <div style="background:var(--a-goldsoft);border-bottom:1px solid rgba(175,130,45,.2);padding:6px 14px;display:flex;align-items:center;gap:8px;font-size:11px;">
+          <i data-lucide="pin" class="ic gold" style="width:12px;height:12px;"></i>
+          <span class="gold" style="font-weight:600;text-transform:uppercase;font-size:9px;letter-spacing:0.08em;">Fixado:</span>
+          <span style="color:var(--a-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;">Bem-vindas ao grupo oficial! Apresentem-se aqui.</span>
+        </div>
+
+        <!-- MENSAGENS REAIS DO CHAT -->
+        <div class="content" style="padding:12px 14px;gap:12px;overflow-y:auto;position:relative;">
+          
+          <p class="s10 mut up" style="text-align:center;letter-spacing:0.12em;margin-bottom:2px;">Hoje</p>
+
+          <!-- Mensagem Administradora (Carolina) -->
+          <div style="display:flex;flex-direction:column;align-items:flex-start;max-width:85%;">
+            <div class="row" style="gap:6px;margin-bottom:3px;padding-left:4px;">
+              <span class="s11 w5 gold">Carolina Albuquerque</span>
+              <span style="font-size:9px;background:var(--a-goldsoft);color:var(--a-gold);padding:1px 6px;border-radius:4px;font-weight:600;">ADM</span>
+            </div>
+            <div class="card s13" style="border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.45;background:var(--a-card);">
+              Meninas, muito felizes em receber as novas integrantes! Este espaço é de todas nós para trocar experiências e apoiar o crescimento de cada uma.
+            </div>
+            <span class="s10 mut" style="padding-left:6px;margin-top:2px;">09:15</span>
+          </div>
+
+          <!-- Mensagem Integrante (Fernanda) -->
+          <div style="display:flex;flex-direction:column;align-items:flex-start;max-width:85%;">
+            <div class="row" style="gap:6px;margin-bottom:3px;padding-left:4px;">
+              <span class="s11 w5" style="color:var(--a-ink);">Fernanda Lima</span>
+            </div>
+            <div class="card s13" style="border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.45;background:var(--a-card);">
+              Bom dia! Prazer enorme fazer parte. Estou em São Paulo e à disposição para trocarmos contatos e parcerias!
+            </div>
+            <span class="s10 mut" style="padding-left:6px;margin-top:2px;">09:28</span>
+          </div>
+
+          <!-- Mensagem Usuária (Você) -->
+          <div style="display:flex;flex-direction:column;align-items:flex-end;max-width:85%;align-self:flex-end;">
+            <div class="s13" style="background:var(--a-gold);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 12px;line-height:1.45;">
+              Que energia incrível! Muito feliz em estar aqui com vocês.
+            </div>
+            <span class="s10 mut" style="padding-right:6px;margin-top:2px;">09:40 · Enviada ✓</span>
+          </div>
+
+        </div>
+
+        <!-- INPUT REAL DE ENVIAR MENSAGEM DO APP -->
+        <div class="row" style="gap:8px;padding:10px 14px 26px;border-top:1px solid var(--a-border);background:var(--a-card);">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--a-bg);display:flex;align-items:center;justify-content:center;color:var(--a-muted);"><i data-lucide="paperclip" class="ic"></i></div>
+          <div class="pill" style="flex:1;padding:8px 12px;font-size:12px;">Enviar mensagem na comunidade...</div>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--a-gold);color:#fff;display:flex;align-items:center;justify-content:center;"><i data-lucide="send" class="ic" style="width:15px;height:15px;"></i></div>
+        </div>
+
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>06 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div class="feature">
+    <div>
+      <div class="r eyebrow" style="--d:0"><span class="n">05</span><span class="dash"></span>Agenda</div>
+      <h2 class="r title" style="--d:1">Sua agenda,<br><em>sempre em dia.</em></h2>
+      <p class="r lead" style="--d:2">Zero atrito na rotina: seus encontros sincronizados em tempo real com o seu Google e Apple Calendar.</p>
+      <div class="r keys" style="--d:3"><span>Google Agenda</span><span>Apple Calendar</span><span>Lembretes</span></div>
+    </div>
+    <div class="visual r" style="--d:2">
+      <div class="phone"><div class="scr">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span><i data-lucide="signal" class="ic"></i><i data-lucide="wifi" class="ic"></i><i data-lucide="battery-full" class="ic"></i></span></div>
+        <div class="content" style="padding-top:14px">
+          <div class="ph-head"><p class="ph-title">Agenda</p><p class="s12 mut">Esta semana</p><div class="ph-bar"></div></div>
+          <div class="card row" style="gap:12px">
+            <div class="ibox"><i data-lucide="refresh-cw" class="ic"></i></div>
+            <div><p class="s13 w5">Sincronizada</p><p class="s11 mut">Google Agenda · Apple Calendar</p></div>
+            <i data-lucide="circle-check" class="ic gold" style="margin-left:auto;width:20px;height:20px"></i>
+          </div>
+          <div class="card" style="display:grid;grid-template-columns:repeat(7,1fr);text-align:center;padding:12px 8px;gap:2px">
+            <p class="s10 mut">S</p><p class="s10 mut">T</p><p class="s10 mut">Q</p><p class="s10 mut">Q</p><p class="s10 mut">S</p><p class="s10 mut">S</p><p class="s10 mut">D</p>
+            <p class="s13" style="margin:6px auto 0;width:30px;height:30px;line-height:30px;border-radius:50%;background:var(--a-gold);color:#fff">30</p>
+            <p class="s13" style="margin-top:6px;line-height:30px">1</p><p class="s13" style="margin-top:6px;line-height:30px">2</p>
+            <p class="s13" style="margin-top:6px;line-height:30px">3</p><p class="s13" style="margin-top:6px;line-height:30px">4</p>
+            <p class="s13 mut" style="margin-top:6px;line-height:30px">5</p><p class="s13 mut" style="margin-top:6px;line-height:30px">6</p>
+          </div>
+          <p class="s10 mut up" style="margin-top:4px">Segunda, 30 de novembro</p>
+          <div class="row" style="align-items:stretch;gap:12px"><p class="s12 mut" style="width:38px;padding-top:12px">10:00</p><div class="card" style="flex:1;border-left:3px solid var(--a-gold)"><p class="s13 w5">Café com Carolina</p><p class="s11 mut">Online · Google Meet</p></div></div>
+          <div class="row" style="align-items:stretch;gap:12px"><p class="s12 mut" style="width:38px;padding-top:12px">15:00</p><div class="card" style="flex:1;border-left:3px solid var(--a-gold)"><p class="s13 w5">Mentoria individual</p><p class="s11 mut">Com as fundadoras</p></div></div>
+          <div class="row" style="align-items:stretch;gap:12px"><p class="s12 mut" style="width:38px;padding-top:12px">19:30</p><div class="card" style="flex:1;border-left:3px solid var(--a-gold)"><p class="s13 w5">Encontro da comunidade</p><p class="s11 mut">Tecnologia & Inovação</p></div></div>
+        </div>
+        <div class="nav"><div><i data-lucide="house" class="ic"></i>Início</div><div><i data-lucide="message-square" class="ic"></i>Feed</div><div><i data-lucide="message-circle" class="ic"></i>Chat</div><div><i data-lucide="sparkles" class="ic"></i>IA</div><div class="on"><i data-lucide="menu" class="ic"></i>Menu</div></div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>07 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div class="feature">
+    <div>
+      <div class="r eyebrow" style="--d:0"><span class="n">06</span><span class="dash"></span>Feed</div>
+      <h2 class="r title" style="--d:1">Conhecimento<br>que se <em>compartilha.</em></h2>
+      <p class="r lead" style="--d:2">Sem algoritmos de vaidade nem disputa por curtidas: apenas trocas reais de mulheres no campo de batalha.</p>
+      <div class="r keys" style="--d:3"><span>Bastidores</span><span>Aprendizados</span><span>Conquistas</span></div>
+    </div>
+    <div class="visual r" style="--d:2">
+      <div class="phone"><div class="scr">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span><i data-lucide="signal" class="ic"></i><i data-lucide="wifi" class="ic"></i><i data-lucide="battery-full" class="ic"></i></span></div>
+        <div class="appbar"><div class="lg"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div><i data-lucide="bell" class="ic mut" style="width:20px;height:20px"></i></div>
+        <div class="content">
+          <div class="card row" style="gap:10px;padding:10px 12px"><img class="av" src="assets/beatriz.jpg" style="width:32px;height:32px" alt=""><span class="s12 mut">Compartilhe um aprendizado…</span></div>
+          <div class="card" style="padding:16px">
+            <div class="row" style="gap:10px"><img class="av" src="assets/giulia.jpg" style="width:40px;height:40px" alt=""><div><p class="s13 w5">Giulia Ferrari</p><p class="s11 mut">CEO · Varejo · há 2 h</p></div></div>
+            <p class="s13" style="line-height:1.55;margin-top:12px">Aprendi do jeito difícil: delegar não é perder o controle, é ganhar tempo para pensar no futuro do negócio.</p>
+            <p class="s13" style="line-height:1.55;margin-top:8px">Deixei na Biblioteca o modelo que uso com o meu time.</p>
+            <div class="row" style="gap:10px;margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--a-goldsoft)"><i data-lucide="file-text" class="ic gold"></i><span class="s12 w5">Matriz de delegação.pdf</span></div>
+            <div class="between s12 mut" style="margin-top:14px;padding-top:12px;border-top:1px solid var(--a-border)">
+              <div class="row" style="gap:18px"><span class="row" style="gap:5px"><i data-lucide="heart" class="ic"></i>184</span><span class="row" style="gap:5px"><i data-lucide="message-circle" class="ic"></i>42</span><i data-lucide="share-2" class="ic"></i></div>
+              <i data-lucide="bookmark" class="ic"></i>
+            </div>
+          </div>
+          <div class="card" style="padding:16px">
+            <div class="row" style="gap:10px"><img class="av" src="assets/carolina.jpg" style="width:40px;height:40px" alt=""><div><p class="s13 w5">Carolina Albuquerque</p><p class="s11 mut">Fundadora · Tecnologia · há 5 h</p></div></div>
+            <p class="s13" style="line-height:1.55;margin-top:12px">Hoje fechamos a nossa primeira parceria que nasceu aqui dentro. Obrigada, meninas!</p>
+          </div>
+        </div>
+        <div class="nav"><div><i data-lucide="house" class="ic"></i>Início</div><div class="on"><i data-lucide="message-square" class="ic"></i>Feed</div><div><i data-lucide="message-circle" class="ic"></i>Chat</div><div><i data-lucide="sparkles" class="ic"></i>IA</div><div><i data-lucide="menu" class="ic"></i>Menu</div></div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>08 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div class="feature">
+    <div>
+      <div class="r eyebrow" style="--d:0"><span class="n">07</span><span class="dash"></span>Biblioteca</div>
+      <h2 class="r title" style="--d:1">Aprender no<br><em>seu ritmo.</em></h2>
+      <p class="r lead" style="--d:2">Você não estuda para acumular teoria vazia: consome ferramentas e frameworks prontos para aplicar no mesmo dia.</p>
+      <div class="r keys" style="--d:3"><span>Planilhas</span><span>Modelos</span><span>Aulas</span></div>
+    </div>
+    <div class="visual r" style="--d:2">
+      <div class="phone"><div class="scr">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span><i data-lucide="signal" class="ic"></i><i data-lucide="wifi" class="ic"></i><i data-lucide="battery-full" class="ic"></i></span></div>
+        <div class="content" style="padding-top:14px">
+          <div class="ph-head"><p class="ph-title">Biblioteca</p><p class="s12 mut">Materiais e aulas para você</p><div class="ph-bar"></div></div>
+          <div class="row" style="gap:6px;padding:4px;border-radius:999px;border:1px solid var(--a-border);background:var(--a-card)">
+            <span class="chip on" style="flex:1;text-align:center;border:none">Materiais</span><span class="s11 mut" style="flex:1;text-align:center">Aulas gravadas</span>
+          </div>
+          <div style="position:relative;height:150px;border-radius:18px;background:#1D1B18;overflow:hidden;padding:16px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff">
+            <img src="assets/minerva-logo-gold.png" alt="" style="position:absolute;right:-20px;top:-16px;width:150px;opacity:.16">
+            <div style="position:absolute;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;background:#C5A059;display:flex;align-items:center;justify-content:center"><i data-lucide="play" class="ic" style="color:#1D1B18;fill:#1D1B18"></i></div>
+            <p class="s10 up" style="color:#C5A059">Aula · 42 min</p>
+            <p class="serif" style="font-size:22px;margin-top:4px">Precificar com confiança</p>
+          </div>
+          <div class="card between"><div class="row" style="gap:12px"><div class="ibox"><i data-lucide="file-spreadsheet" class="ic"></i></div><div><p class="s13 w5">Fluxo de caixa</p><p class="s11 mut">Planilha</p></div></div><i data-lucide="download" class="ic gold"></i></div>
+          <div class="card between"><div class="row" style="gap:12px"><div class="ibox"><i data-lucide="file-text" class="ic"></i></div><div><p class="s13 w5">Proposta comercial</p><p class="s11 mut">Modelo pronto</p></div></div><i data-lucide="download" class="ic gold"></i></div>
+          <div class="card between"><div class="row" style="gap:12px"><div class="ibox"><i data-lucide="book-open" class="ic"></i></div><div><p class="s13 w5">Guia de posicionamento</p><p class="s11 mut">PDF</p></div></div><i data-lucide="download" class="ic gold"></i></div>
+        </div>
+        <div class="nav"><div><i data-lucide="house" class="ic"></i>Início</div><div><i data-lucide="message-square" class="ic"></i>Feed</div><div><i data-lucide="message-circle" class="ic"></i>Chat</div><div><i data-lucide="sparkles" class="ic"></i>IA</div><div class="on"><i data-lucide="menu" class="ic"></i>Menu</div></div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>09 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div class="feature">
+    <div>
+      <div class="r eyebrow" style="--d:0"><span class="n">08</span><span class="dash"></span>Minerva AI</div>
+      <h2 class="r title" style="--d:1">Uma assistente<br>que <em>te entende.</em></h2>
+      <p class="r lead" style="--d:2">Um conselho executivo com IA no seu bolso 24 horas por dia: Estrategista, Criador e Analista ao seu lado.</p>
+      <div class="r keys" style="--d:3"><span>Estrategista</span><span>Criador</span><span>Analista</span></div>
+    </div>
+    <div class="visual r" style="--d:2">
+      <div class="phone"><div class="scr">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span><i data-lucide="signal" class="ic"></i><i data-lucide="wifi" class="ic"></i><i data-lucide="battery-full" class="ic"></i></span></div>
+        <div class="content" style="padding-top:14px">
+          <div class="ph-head"><p class="ph-title row" style="gap:8px"><i data-lucide="sparkles" class="ic gold" style="width:22px;height:22px"></i>Minerva AI</p><p class="s12 mut">Sua assistente de negócios</p><div class="ph-bar"></div></div>
+          <div class="row" style="gap:6px"><span class="chip on">Estrategista</span><span class="chip">Criador</span><span class="chip">Analista</span></div>
+          <div class="s13" style="align-self:flex-end;max-width:84%;background:var(--a-gold);color:#fff;border-radius:18px 18px 6px 18px;padding:11px 14px;line-height:1.45;margin-top:4px">Quero lançar um serviço novo. Por onde eu começo?</div>
+          <div class="card s13" style="max-width:92%;border-radius:18px 18px 18px 6px;line-height:1.5">
+            <p class="s10 gold up w5" style="margin-bottom:6px">Estrategista</p>
+            <p>Vamos com calma. Três primeiros passos:</p>
+            <p style="margin-top:8px"><span class="gold w5">1.</span> Defina para quem é o serviço</p>
+            <p><span class="gold w5">2.</span> Teste o preço com três clientes</p>
+            <p><span class="gold w5">3.</span> Monte uma oferta simples de lançamento</p>
+            <p style="margin-top:8px">Quer que eu monte o plano com você?</p>
+          </div>
+        </div>
+        <div class="row" style="gap:8px;padding:10px 14px 8px">
+          <div class="pill" style="flex:1">Pergunte à Minerva AI<i data-lucide="mic" class="ic" style="margin-left:auto"></i></div>
+          <div style="width:40px;height:40px;border-radius:50%;background:var(--a-gold);color:#fff;display:flex;align-items:center;justify-content:center"><i data-lucide="send" class="ic"></i></div>
+        </div>
+        <div class="nav"><div><i data-lucide="house" class="ic"></i>Início</div><div><i data-lucide="message-square" class="ic"></i>Feed</div><div><i data-lucide="message-circle" class="ic"></i>Chat</div><div class="on"><i data-lucide="sparkles" class="ic"></i>IA</div><div><i data-lucide="menu" class="ic"></i>Menu</div></div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>10 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div class="feature" style="grid-template-columns:.9fr 1.1fr">
+    <div>
+      <div class="r eyebrow" style="--d:0"><span class="n">09</span><span class="dash"></span>Mentorias</div>
+      <h2 class="r title" style="--d:1">Perto de quem<br><em>já viveu</em> isso.</h2>
+      <p class="r lead" style="--d:2">O caminho fica mais seguro e veloz quando você caminha com quem já construiu a rota que você busca.</p>
+      <div class="r keys" style="--d:3"><span>Individual</span><span>No app</span><span>No seu ritmo</span></div>
+    </div>
+    <figure class="r" style="--d:2;justify-self:end">
+      <img src="assets/founders.jpg" alt="Fundadoras da Minerva" style="display:block;width:820px;height:600px;object-fit:cover;object-position:center 30%;border-radius:28px;box-shadow:0 50px 90px -50px rgba(40,25,5,.5)">
+      <figcaption style="margin-top:22px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)">As fundadoras da Minerva</figcaption>
+    </figure>
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>11 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div class="feature">
+    <div>
+      <div class="r eyebrow" style="--d:0"><span class="n">10</span><span class="dash"></span>Benefícios</div>
+      <h2 class="r title" style="--d:1">Cuidado em<br><em>cada detalhe.</em></h2>
+      <p class="r lead" style="--d:2">Um ecossistema comercial completo: benefícios selecionados e negócios fechados entre as próprias integrantes.</p>
+      <div class="r keys" style="--d:3"><span>Parceiros</span><span>Loja oficial</span><span>Marketplace</span></div>
+    </div>
+    <div class="visual r" style="--d:2">
+      <div class="phone"><div class="scr">
+        <div class="island"></div>
+        <div class="status"><span>9:41</span><span><i data-lucide="signal" class="ic"></i><i data-lucide="wifi" class="ic"></i><i data-lucide="battery-full" class="ic"></i></span></div>
+        <div class="content" style="padding-top:14px">
+          <div class="ph-head"><p class="ph-title">Benefícios</p><p class="s12 mut">Pensados para o seu dia a dia</p><div class="ph-bar"></div></div>
+          <div class="card row" style="gap:12px"><div class="ibox"><i data-lucide="hotel" class="ic"></i></div><div><p class="s13 w5">Hotelaria parceira</p><p class="s11 mut">Condições especiais para integrantes</p></div></div>
+          <div class="card row" style="gap:12px"><div class="ibox"><i data-lucide="utensils" class="ic"></i></div><div><p class="s13 w5">Gastronomia</p><p class="s11 mut">Mesas reservadas e cortesias</p></div></div>
+          <div class="card row" style="gap:12px"><div class="ibox"><i data-lucide="briefcase" class="ic"></i></div><div><p class="s13 w5">Coworkings</p><p class="s11 mut">Salas para reuniões em várias cidades</p></div></div>
+          <div class="between" style="margin-top:6px;align-items:flex-end">
+            <div><p class="serif" style="font-size:21px">Marketplace</p><p class="s11 mut">Serviços entre integrantes</p></div>
+            <span class="row s12 gold" style="gap:2px">Ver todos<i data-lucide="chevron-right" class="ic" style="width:14px;height:14px"></i></span>
+          </div>
+          <div class="card between">
+            <div class="row" style="gap:12px"><div class="ini s12" style="width:40px;height:40px">MC</div><div><p class="s13 w5">Consultoria de marca</p><p class="s11 mut">por Marina Costa</p></div></div>
+            <span class="row s11 gold" style="gap:3px"><i data-lucide="star" class="ic" style="width:12px;height:12px;fill:currentColor"></i>5.0</span>
+          </div>
+        </div>
+        <div class="nav"><div><i data-lucide="house" class="ic"></i>Início</div><div><i data-lucide="message-square" class="ic"></i>Feed</div><div><i data-lucide="message-circle" class="ic"></i>Chat</div><div><i data-lucide="sparkles" class="ic"></i>IA</div><div class="on"><i data-lucide="menu" class="ic"></i>Menu</div></div>
+        <div class="home-ind"></div>
+      </div></div>
+    </div>
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>12 / 13</div>
+    </div>
+    </div>
+<div class="pdf-page">
+  <div style="height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 120px;">
+    
+    <!-- TOPO: TÍTULO + QR CODE EM DESTAQUE COM O LINK CORRETO -->
+    <div class="between" style="align-items:center;margin-bottom:34px;">
+      <div style="max-width:720px;">
+        <div class="r eyebrow" style="--d:0">Crie sua Conta · WebApp Oficial</div>
+        <h2 class="r title" style="--d:1;font-size:82px;line-height:0.98;margin:18px 0 16px;">Estamos te <em>esperando.</em></h2>
+        <p class="r lead" style="--d:2;font-size:22px;line-height:1.5;">Aponte a câmera agora, ative o seu acesso e sinta a potência de ter uma comunidade inteira ao seu lado.</p>
+      </div>
+
+      <!-- QR CODE EM SUPER DESTAQUE -->
+      <div class="r" style="--d:2;display:flex;align-items:center;gap:22px;background:var(--bg2);padding:20px 28px;border-radius:28px;border:2px solid var(--gold);box-shadow:0 30px 60px -25px rgba(60,40,10,0.35);">
+        <div style="width:165px;height:165px;background:#fff;border-radius:20px;padding:12px;display:flex;align-items:center;justify-content:center;">
+          <div id="qr" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;max-width:210px;">
+          <div style="width:38px;height:38px;border-radius:10px;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;"><i data-lucide="scan" style="width:22px;height:22px;"></i></div>
+          <span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:700;">Acesso Imediato</span>
+          <p style="font-size:15px;font-weight:600;color:var(--ink);line-height:1.2;">Aponte a câmera para criar sua conta</p>
+          <span style="font-size:11.5px;color:var(--muted);word-break:break-all;">app.minervacomunidade.com.br</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TUTORIAL COM PRINTS REAIS E DESIGN PREMIUM -->
+    <div class="r" style="--d:3;background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:26px 32px;">
+      
+      <div class="between" style="align-items:center;margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--line);">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;"><i data-lucide="smartphone" style="width:20px;height:20px;"></i></div>
+          <div>
+            <h4 style="font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--ink);line-height:1.1;">Como salvar como aplicativo no seu celular</h4>
+            <p style="font-size:12.5px;color:var(--muted);">Fica com ícone próprio na sua tela inicial, rápido e sem precisar de App Store</p>
+          </div>
+        </div>
+        <span style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:700;background:var(--bg);padding:6px 16px;border-radius:999px;border:1px solid var(--line);">Guia Passo a Passo</span>
+      </div>
+
+      <!-- 4 PASSOS VISUAIS COM ENQUADRAMENTO PERFEITO -->
+      <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:20px;">
+        
+        <!-- PASSO 1: BARRINHA DO SAFARI COM CÍRCULO EXATAMENTE NAS 3 LISTRAS (USANDO SVG RELATIVO À IMAGEM) -->
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 14px rgba(0,0,0,0.03);">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span style="width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">1</span>
+              <span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;">Navegador</span>
+            </div>
+            
+            <!-- PRINT 1 COM SVG OVERLAY 100% SINCRONIZADO COM A IMAGEM -->
+            <div style="position:relative;width:100%;height:84px;background:#000;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.12);">
+              <svg viewBox="0 0 1024 151" style="width:100%;height:100%;display:block;">
+                <image href="assets/step1-browser.jpg" x="0" y="0" width="1024" height="151" preserveAspectRatio="none" />
+                <!-- CÍRCULO VERMELHO EXATAMENTE EM CIMA DAS 3 LISTRAS PRETAS (X=258, Y=76) -->
+                <circle cx="258" cy="76" r="32" stroke="#EF4444" stroke-width="6" fill="none" filter="drop-shadow(0 0 4px rgba(239,68,68,0.6))" />
+              </svg>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <p style="font-size:13.5px;font-weight:700;color:var(--ink);">Toque nas listras</p>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:4px;">No Safari do iPhone, toque nas três listras ao lado do link para abrir as opções.</p>
+          </div>
+        </div>
+
+        <!-- PASSO 2: BOTÃO COMPARTILHAR APENAS COM A MÃOZINHA INCLINADA (SEM CÍRCULO) -->
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 14px rgba(0,0,0,0.03);">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span style="width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">2</span>
+              <span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;">Compartilhar</span>
+            </div>
+            
+            <!-- PRINT 2: Print limpo com a mãozinha posicionada ABAIXO da palavra Compartilhar -->
+            <div style="position:relative;width:100%;height:84px;background:#E5E2DC;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);">
+              <img src="assets/step2-compartilhar.jpg" alt="Compartilhar" style="width:100%;height:100%;object-fit:cover;object-position:center;">
+              
+              <!-- EMOJI CLICANDO INCLINADO POSICIONADO ABAIXO DO TEXTO COMPARTILHAR (SEM TAPAR A PALAVRA) -->
+              <div style="position:absolute;left:44%;bottom:2px;font-size:26px;transform:rotate(-20deg);filter:drop-shadow(0 2px 5px rgba(0,0,0,0.4));pointer-events:none;">👆</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <p style="font-size:13.5px;font-weight:700;color:var(--ink);">Toque em Compartilhar</p>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:4px;">Selecione o botão de <b>Compartilhar</b> (ícone com a seta para cima).</p>
+          </div>
+        </div>
+
+        <!-- PASSO 3: ADICIONAR À TELA DE INÍCIO - PRINT CENTRALIZADO E DEDO ABAIXO DA FRASE -->
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 14px rgba(0,0,0,0.03);">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span style="width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">3</span>
+              <span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;">Opção</span>
+            </div>
+            
+            <!-- PRINT 3: Imagem 100% contida e centralizada sem cortes nas palavras, com o dedo posicionado estrategicamente abaixo da linha -->
+            <div style="position:relative;width:100%;height:84px;background:#F5F5F7;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);padding:0 8px;">
+              <img src="assets/step3-adicionar-tela.jpg" alt="Adicionar à Tela de Início" style="width:100%;height:100%;object-fit:contain;object-position:center;">
+              
+              <!-- DEDO INCLINADO APONTANDO PARA A OPÇÃO POR BAIXO, SEM TAPAR NENHUMA PALAVRA -->
+              <div style="position:absolute;right:18%;bottom:6px;font-size:26px;transform:rotate(-35deg);filter:drop-shadow(0 2px 4px rgba(0,0,0,0.3));pointer-events:none;">👆</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <p style="font-size:13.5px;font-weight:700;color:var(--ink);">Tela de Início</p>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:4px;">Role o menu de opções e toque em <b>Adicionar à Tela de Início</b>.</p>
+          </div>
+        </div>
+
+        <!-- PASSO 4: BOTÃO AZUL ADICIONAR COM EMOJI CLICANDO INCLINADO -->
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 14px rgba(0,0,0,0.03);">
+          <div>
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+              <span style="width:26px;height:26px;border-radius:50%;background:var(--gold);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;">4</span>
+              <span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;">Concluir</span>
+            </div>
+            
+            <!-- PRINT 4: Botão azul limpo (sem detalhe preto) e dedo apontando diretamente para o botão -->
+            <div style="position:relative;width:100%;height:84px;background:#F5F5F7;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);">
+              <img src="assets/step4-botao-adicionar.jpg" alt="Botão Adicionar" style="width:78%;height:78%;object-fit:contain;object-position:center;">
+              
+              <!-- EMOJI CLICANDO INCLINADO APONTANDO DIRETAMENTE PARA O BOTÃO AZUL ADICIONAR -->
+              <div style="position:absolute;left:56%;bottom:4px;font-size:26px;transform:rotate(-20deg);filter:drop-shadow(0 2px 5px rgba(0,0,0,0.4));pointer-events:none;">👆</div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <p style="font-size:13.5px;font-weight:700;color:var(--ink);">Confirme em "Adicionar"</p>
+            <p style="font-size:11.5px;color:var(--muted);line-height:1.45;margin-top:4px;">Toque no botão azul no canto superior. O app já está pronto!</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+    <div class="page-footer">
+      <div class="brand"><img src="assets/minerva-logo-gold.png" alt="">MINERVA</div>
+      <div>13 / 13</div>
+    </div>
+    </div>
+
+<script>
+const targetUrl = 'https://app.minervacomunidade.com.br/profile';
+const qrBox = document.getElementById('qr');
+if (qrBox && window.qrcode) {
+  const q = qrcode(0, 'M');
+  q.addData(targetUrl);
+  q.make();
+  qrBox.innerHTML = q.createSvgTag({ cellSize: 5, margin: 0, scalable: true });
+  if (qrBox.firstChild) {
+    qrBox.firstChild.style.width = '100%';
+    qrBox.firstChild.style.height = '100%';
+  }
+}
+if (window.lucide) {
+  lucide.createIcons({ attrs: { 'stroke-width': 1.75 } });
+}
+</script>
+</body>
+</html>
