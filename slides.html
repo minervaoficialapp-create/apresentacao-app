@@ -510,16 +510,91 @@ html.dark #notes .key{color:#8A6420}
   </div>
 </section>
 
-<!-- 13 · ENCERRAMENTO -->
-<section class="slide" data-title="Encerramento">
-  <div style="height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-    <div class="r eyebrow" style="--d:0">Próximo passo</div>
-    <h2 class="r title" style="--d:1;font-size:132px;margin:36px 0 30px">Estamos te <em>esperando.</em></h2>
-    <p class="r lead" style="--d:2;max-width:none">Aponte a câmera e dê o próximo passo para entrar na Minerva.</p>
-    <div class="r" style="--d:3;margin-top:60px;width:250px;height:250px;background:#fff;border-radius:24px;padding:22px;border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(40,25,5,.35);display:flex;align-items:center;justify-content:center">
-      <div id="qr" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div>
+<!-- 13 · ENCERRAMENTO & ACESSO AO WEBAPP -->
+<section class="slide" data-title="Próximo Passo & Acesso">
+  <div style="height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 140px;">
+    
+    <div class="between" style="align-items:center;margin-bottom:34px;">
+      <div style="max-width:650px;">
+        <div class="r eyebrow" style="--d:0">Próximo passo · Criar conta</div>
+        <h2 class="r title" style="--d:1;font-size:76px;line-height:1;margin:18px 0 16px;">Estamos te <em>esperando.</em></h2>
+        <p class="r lead" style="--d:2;font-size:22px;line-height:1.5;">Aponte a câmera para abrir o WebApp oficial, crie sua conta e salve o ícone no seu celular em menos de 10 segundos.</p>
+      </div>
+
+      <!-- QR CODE EM DESTAQUE -->
+      <div class="r" style="--d:2;display:flex;flex-direction:column;align-items:center;gap:12px;">
+        <div style="width:230px;height:230px;background:#fff;border-radius:26px;padding:18px;border:1.5px solid var(--gold);box-shadow:0 30px 60px -25px rgba(60,40,10,0.35);display:flex;align-items:center;justify-content:center;position:relative;">
+          <div id="qr" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+        </div>
+        <div style="text-align:center;">
+          <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-weight:600;"><i data-lucide="scan-line" style="width:14px;height:14px;"></i> Aponte a câmera</span>
+          <p style="font-size:12px;color:var(--muted);margin-top:2px;" id="qrLinkDisplay">webapp.minerva.app</p>
+        </div>
+      </div>
     </div>
-    <p class="r" style="--d:4;margin-top:30px;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)">Obrigada pela presença</p>
+
+    <!-- TUTORIAL: COMO ADICIONAR À TELA DE INÍCIO (IPHONE & ANDROID) -->
+    <div class="r" style="--d:3;background:var(--bg2);border:1px solid var(--line);border-radius:24px;padding:26px 36px;">
+      <div class="between" style="align-items:center;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line);">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:34px;height:34px;border-radius:10px;background:var(--gold);color:#fff;display:flex;align-items:center;justify-content:center;"><i data-lucide="smartphone" style="width:18px;height:18px;"></i></div>
+          <div>
+            <h4 style="font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:var(--ink);">Como ter o app na tela do seu celular</h4>
+            <p style="font-size:12px;color:var(--muted);">Funciona sem precisar de App Store ou Google Play — direto como app nativo</p>
+          </div>
+        </div>
+        <span style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);font-weight:600;">Passo a Passo Rápido</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+        
+        <!-- IPHONE (SAFARI) -->
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px 22px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+            <i data-lucide="apple" style="width:17px;height:17px;color:var(--gold);"></i>
+            <span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink);">No iPhone (Safari)</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--ink);">
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
+              <span>Abra o link pelo Safari e toque no botão <b>Compartilhar</b> <i data-lucide="share" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;color:var(--gold);"></i> (quadrado com seta).</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</span>
+              <span>Role para baixo e selecione <b>"Adicionar à Tela de Início"</b> <i data-lucide="plus-square" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;color:var(--gold);"></i>.</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</span>
+              <span>Toque em <b>Adicionar</b> no canto superior. Pronto! O ícone da Minerva fica na sua tela.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ANDROID (CHROME) -->
+        <div style="background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:18px 22px;">
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:14px;">
+            <i data-lucide="smartphone" style="width:17px;height:17px;color:var(--gold);"></i>
+            <span style="font-size:13px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--ink);">No Android (Chrome)</span>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;color:var(--ink);">
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;">1</span>
+              <span>Abra no Chrome e toque no menu dos <b>três pontinhos</b> <i data-lucide="more-vertical" style="width:14px;height:14px;display:inline-block;vertical-align:-2px;color:var(--gold);"></i> no topo.</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;">2</span>
+              <span>Selecione a opção <b>"Instalar aplicativo"</b> ou <b>"Adicionar à tela inicial"</b>.</span>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:10px;">
+              <span style="width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center;flex-shrink:0;">3</span>
+              <span>Confirme em <b>Instalar</b>. O app abre em tela cheia com ícone próprio!</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -558,7 +633,7 @@ const NOTES = [
   { pre: 'Essa é a Minerva AI, com três assistentes: o Estrategista, o Criador e o Analista. Ela ajuda a planejar, escrever e entender os números.', key: 'É como ter alguém para pensar junto com você, a qualquer hora.' },
   { pre: 'E tem mentoria individual com as fundadoras, agendada direto pelo app, sobre o seu negócio e o seu momento.', key: 'Vocês não vão caminhar sozinhas.' },
   { pre: 'Pensamos também no dia a dia: benefícios com parceiros selecionados, a loja oficial e um marketplace onde vocês contratam e oferecem serviços entre vocês.', key: 'Cada detalhe foi pensado para vocês se sentirem cuidadas.' },
-  { pre: 'É isso, gente. Obrigada pela atenção e pelo carinho. Quem quiser dar o próximo passo, é só apontar a câmera aqui.', key: 'A Minerva foi feita para vocês, e a gente vai adorar receber cada uma.' },
+  { pre: 'Aponte a câmera para o QR Code para abrir o WebApp e criar sua conta agora. Embaixo eu deixei o tutorial de 10 segundos: basta clicar em Adicionar à Tela de Início.', key: 'Assim ele fica no seu celular exatamente como um aplicativo nativo.' },
 ];
 
 const stage = document.getElementById('stage');
@@ -658,10 +733,25 @@ document.addEventListener('touchend', e => { const d = e.changedTouches[0].scree
 /* QR Code */
 (function () {
   const box = document.getElementById('qr');
-  if (ENTRY_LINK && window.qrcode) {
-    const q = qrcode(0, 'M'); q.addData(ENTRY_LINK); q.make();
-    box.innerHTML = q.createSvgTag({ cellSize: 6, margin: 0, scalable: true });
-    box.firstChild.style.width = '100%'; box.firstChild.style.height = '100%';
+  const targetUrl = ENTRY_LINK || window.location.origin || 'https://minerva.app';
+  const label = document.getElementById('qrLinkDisplay');
+  if (label) {
+    try {
+      const u = new URL(targetUrl);
+      label.textContent = u.hostname + (u.pathname !== '/' ? u.pathname : '');
+    } catch(e) {
+      label.textContent = targetUrl;
+    }
+  }
+  if (window.qrcode) {
+    const q = qrcode(0, 'M');
+    q.addData(targetUrl);
+    q.make();
+    box.innerHTML = q.createSvgTag({ cellSize: 5, margin: 0, scalable: true });
+    if (box.firstChild) {
+      box.firstChild.style.width = '100%';
+      box.firstChild.style.height = '100%';
+    }
   } else {
     box.innerHTML = '<img src="assets/minerva-logo-gold.png" alt="" style="width:110px;opacity:.9">';
   }
