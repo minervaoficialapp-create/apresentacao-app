@@ -553,7 +553,7 @@ html.dark #notes .key{color:#8A6420}
       <!-- 4 PASSOS VISUAIS COM ENQUADRAMENTO PERFEITO -->
       <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:20px;">
         
-        <!-- PASSO 1: BARRINHA DO SAFARI COM CÍRCULO EXATAMENTE NAS 3 LISTRAS -->
+        <!-- PASSO 1: BARRINHA DO SAFARI COM CÍRCULO EXATAMENTE NAS 3 LISTRAS (USANDO SVG RELATIVO À IMAGEM) -->
         <div style="background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 14px rgba(0,0,0,0.03);">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -561,12 +561,13 @@ html.dark #notes .key{color:#8A6420}
               <span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;">Navegador</span>
             </div>
             
-            <!-- PRINT 1 COM CÍRCULO VERMELHO EXATAMENTE NAS 3 LISTRAS PRETAS (X=30.3%, Y=60.9%) -->
+            <!-- PRINT 1 COM SVG OVERLAY 100% SINCRONIZADO COM A IMAGEM -->
             <div style="position:relative;width:100%;height:84px;background:#000;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.12);">
-              <img src="assets/step1-browser.jpg" alt="Barra de pesquisa" style="width:100%;height:100%;object-fit:cover;object-position:center;">
-              
-              <!-- CÍRCULO VERMELHO EXATO EM CIMA DAS 3 LISTRAS -->
-              <div style="position:absolute;left:30.3%;top:60.9%;transform:translate(-50%,-50%);width:34px;height:34px;border:3px solid #EF4444;border-radius:50%;box-shadow:0 0 0 3px rgba(239,68,68,0.4);pointer-events:none;"></div>
+              <svg viewBox="0 0 1024 151" style="width:100%;height:100%;display:block;">
+                <image href="assets/step1-browser.jpg" x="0" y="0" width="1024" height="151" preserveAspectRatio="none" />
+                <!-- CÍRCULO VERMELHO EXATAMENTE EM CIMA DAS 3 LISTRAS PRETAS (X=258, Y=76) -->
+                <circle cx="258" cy="76" r="32" stroke="#EF4444" stroke-width="6" fill="none" filter="drop-shadow(0 0 4px rgba(239,68,68,0.6))" />
+              </svg>
             </div>
           </div>
 
@@ -576,7 +577,7 @@ html.dark #notes .key{color:#8A6420}
           </div>
         </div>
 
-        <!-- PASSO 2: BOTÃO COMPARTILHAR COM CÍRCULO E EMOJI CLICANDO INCLINADO -->
+        <!-- PASSO 2: BOTÃO COMPARTILHAR APENAS COM A MÃOZINHA INCLINADA (SEM CÍRCULO) -->
         <div style="background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 4px 14px rgba(0,0,0,0.03);">
           <div>
             <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
@@ -584,15 +585,12 @@ html.dark #notes .key{color:#8A6420}
               <span style="font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.1em;">Compartilhar</span>
             </div>
             
-            <!-- PRINT 2: Círculo em destaque no botão Compartilhar + emoji clicando inclinado -->
+            <!-- PRINT 2: Apenas o print limpo com a mãozinha inclinada apontando -->
             <div style="position:relative;width:100%;height:84px;background:#E5E2DC;border-radius:14px;overflow:hidden;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);">
               <img src="assets/step2-compartilhar.jpg" alt="Compartilhar" style="width:100%;height:100%;object-fit:cover;object-position:center;">
               
-              <!-- CÍRCULO VERMELHO DESTACANDO O COMPARTILHAR -->
-              <div style="position:absolute;left:24%;top:50%;transform:translate(-50%,-50%);width:40px;height:40px;border:3px solid #EF4444;border-radius:50%;box-shadow:0 0 0 3px rgba(239,68,68,0.4);pointer-events:none;"></div>
-
-              <!-- EMOJI CLICANDO INCLINADO (AO LADO, SEM TAPAR O TEXTO) -->
-              <div style="position:absolute;left:42%;top:52%;font-size:28px;transform:rotate(-25deg);filter:drop-shadow(0 2px 5px rgba(0,0,0,0.4));pointer-events:none;">👆</div>
+              <!-- EMOJI CLICANDO INCLINADO (AO LADO DO BOTÃO, SEM TAPAR O TEXTO) -->
+              <div style="position:absolute;left:42%;top:50%;font-size:28px;transform:rotate(-25deg);filter:drop-shadow(0 2px 5px rgba(0,0,0,0.4));pointer-events:none;">👆</div>
             </div>
           </div>
 
