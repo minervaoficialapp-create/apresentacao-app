@@ -141,7 +141,7 @@ html.dark #notes .key{color:#8A6420}
     <div>
       <div class="r eyebrow" style="--d:0">Boas-vindas</div>
       <h2 class="r title" style="--d:1">Que bom ter<br><em>você</em> aqui.</h2>
-      <p class="r lead" style="--d:2">Vamos conhecer, com calma, como é estar dentro da Minerva.</p>
+      <p class="r lead" style="--d:2">Você já tomou a decisão de liderar. Agora encontrou a casa certa para crescer sem caminhar sozinha.</p>
     </div>
     <div class="r" style="--d:3;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-self:center">
       <div class="idx">
@@ -164,7 +164,7 @@ html.dark #notes .key{color:#8A6420}
     <div>
       <div class="r eyebrow" style="--d:0"><span class="n">01</span><span class="dash"></span>Início</div>
       <h2 class="r title" style="--d:1">Tudo começa<br><em>aqui.</em></h2>
-      <p class="r lead" style="--d:2">Seus encontros, suas conexões e as novidades da comunidade em uma só tela.</p>
+      <p class="r lead" style="--d:2">O aplicativo não foi desenhado para roubar o seu tempo, mas para organizar o seu foco em segundos.</p>
       <div class="r keys" style="--d:3"><span>Encontros</span><span>Conexões</span><span>Progresso</span></div>
     </div>
     <div class="visual r" style="--d:2">
@@ -209,7 +209,7 @@ html.dark #notes .key{color:#8A6420}
     <div>
       <div class="r eyebrow" style="--d:0"><span class="n">02</span><span class="dash"></span>Networking</div>
       <h2 class="r title" style="--d:1">As pessoas <em>certas,</em><br>perto de você.</h2>
-      <p class="r lead" style="--d:2">Encontre mulheres do seu setor, da sua cidade e do seu momento.</p>
+      <p class="r lead" style="--d:2">A parceira de negócios, a cliente ou a fornecedora que você precisava está a um toque de distância.</p>
       <div class="r keys" style="--d:3"><span>Setor</span><span>Cidade</span><span>Momento</span></div>
     </div>
     <div class="visual r" style="--d:2">
@@ -250,7 +250,7 @@ html.dark #notes .key{color:#8A6420}
     <div>
       <div class="r eyebrow" style="--d:0"><span class="n">03</span><span class="dash"></span>Conversas</div>
       <h2 class="r title" style="--d:1">Uma conversa<br>pode <em>mudar tudo.</em></h2>
-      <p class="r lead" style="--d:2">Mensagens diretas e privadas, para que boas conexões virem parcerias.</p>
+      <p class="r lead" style="--d:2">Aqui dentro, conversa não é distração nem perda de tempo. É geração de valor e parceria estratégica.</p>
       <div class="r keys" style="--d:3"><span>Privado</span><span>Direto</span><span>Seguro</span></div>
     </div>
     <div class="visual r" style="--d:2">
@@ -288,73 +288,84 @@ html.dark #notes .key{color:#8A6420}
   <div class="feature">
     <div>
       <div class="r eyebrow" style="--d:0"><span class="n">04</span><span class="dash"></span>Comunidade</div>
-      <h2 class="r title" style="--d:1">Um espaço para<br><em>se conectar.</em></h2>
-      <p class="r lead" style="--d:2">Um ambiente único para você trocar experiências, tirar dúvidas e construir relações reais com outras mulheres que lideram.</p>
-      <div class="r keys" style="--d:3"><span>Conexão Real</span><span>Troca Genuína</span><span>Apoio Mútuo</span></div>
+      <h2 class="r title" style="--d:1">Comunidade<br><em>Minerva.</em></h2>
+      <p class="r lead" style="--d:2">Um único grupo onde todas as integrantes se conectam, compartilham o dia a dia e trocam mensagens diretamente no chat oficial.</p>
+      <div class="r keys" style="--d:3"><span>Chat Oficial</span><span>Mensagens Fixadas</span><span>Troca Diária</span></div>
     </div>
     <div class="visual r" style="--d:2">
       <div class="phone"><div class="scr">
         <div class="island"></div>
         <div class="status"><span>9:41</span><span><i data-lucide="signal" class="ic"></i><i data-lucide="wifi" class="ic"></i><i data-lucide="battery-full" class="ic"></i></span></div>
-        <div class="content" style="padding-top:14px;gap:14px;">
-          <div class="ph-head"><p class="ph-title">Nossa Comunidade</p><p class="s12 mut">Um ponto de encontro para todas nós</p><div class="ph-bar"></div></div>
+        
+        <!-- HEADER REAL DO CHAT DA COMUNIDADE GERAL -->
+        <div class="between" style="padding:10px 16px;border-bottom:1px solid var(--a-border);background:var(--a-card);">
+          <div class="row" style="gap:10px;">
+            <div style="width:38px;height:38px;border-radius:50%;background:#000;border:1px solid rgba(175,130,45,.4);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+              <img src="assets/minerva-logo-gold.png" alt="Minerva" style="width:24px;height:24px;object-fit:contain;">
+            </div>
+            <div>
+              <p class="s14 w5" style="line-height:1.2;">Comunidade Geral</p>
+              <p class="s11 mut" style="line-height:1;">Grupo oficial de integrantes</p>
+            </div>
+          </div>
+          <div class="row" style="gap:12px;color:var(--a-muted);">
+            <i data-lucide="search" class="ic" style="width:18px;height:18px;"></i>
+            <i data-lucide="more-vertical" class="ic" style="width:18px;height:18px;"></i>
+          </div>
+        </div>
+
+        <!-- BARRA DE MENSAGEM FIXADA (PINNED) EXATA DO APP -->
+        <div style="background:var(--a-goldsoft);border-bottom:1px solid rgba(175,130,45,.2);padding:6px 14px;display:flex;align-items:center;gap:8px;font-size:11px;">
+          <i data-lucide="pin" class="ic gold" style="width:12px;height:12px;"></i>
+          <span class="gold" style="font-weight:600;text-transform:uppercase;font-size:9px;letter-spacing:0.08em;">Fixado:</span>
+          <span style="color:var(--a-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;">Bem-vindas ao grupo oficial! Apresentem-se aqui.</span>
+        </div>
+
+        <!-- MENSAGENS REAIS DO CHAT -->
+        <div class="content" style="padding:12px 14px;gap:12px;overflow-y:auto;position:relative;">
           
-          <!-- CARD DESTAQUE DA COMUNIDADE GERAL -->
-          <div class="card" style="padding:18px;border-color:rgba(175,130,45,.35);background:var(--a-card);">
-            <div class="between" style="align-items:flex-start;">
-              <div class="row" style="gap:14px;">
-                <div class="ibox" style="width:48px;height:48px;border-radius:14px;"><i data-lucide="users" class="ic" style="width:24px;height:24px;"></i></div>
-                <div>
-                  <p class="s14 w5" style="font-size:16px;">Comunidade Minerva</p>
-                  <p class="s11 mut" style="margin-top:2px;">Onde todas as integrantes se encontram</p>
-                  <p class="row s10 gold" style="gap:5px;margin-top:6px;"><span style="width:6px;height:6px;border-radius:50%;background:#3FA66B;"></span>Online agora · 320 integrantes</p>
-                </div>
-              </div>
-              <span class="chip on" style="padding:5px 12px;font-size:10px;">Ativa</span>
+          <p class="s10 mut up" style="text-align:center;letter-spacing:0.12em;margin-bottom:2px;">Hoje</p>
+
+          <!-- Mensagem Administradora (Carolina) -->
+          <div style="display:flex;flex-direction:column;align-items:flex-start;max-width:85%;">
+            <div class="row" style="gap:6px;margin-bottom:3px;padding-left:4px;">
+              <span class="s11 w5 gold">Carolina Albuquerque</span>
+              <span style="font-size:9px;background:var(--a-goldsoft);color:var(--a-gold);padding:1px 6px;border-radius:4px;font-weight:600;">ADM</span>
             </div>
+            <div class="card s13" style="border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.45;background:var(--a-card);">
+              Meninas, muito felizes em receber as novas integrantes! Este espaço é de todas nós para trocar experiências e apoiar o crescimento de cada uma.
+            </div>
+            <span class="s10 mut" style="padding-left:6px;margin-top:2px;">09:15</span>
           </div>
 
-          <!-- MURAL DE ACOLHIMENTO E INTERAÇÃO -->
-          <div class="card" style="padding:16px;gap:12px;display:flex;flex-direction:column;">
-            <p class="s10 mut up" style="letter-spacing:0.12em;font-weight:600;">O que você encontra aqui</p>
-            
-            <div class="row" style="gap:12px;padding:8px 0;border-bottom:1px solid var(--a-border);">
-              <div style="width:32px;height:32px;border-radius:10px;background:var(--a-goldsoft);color:var(--a-gold);display:flex;align-items:center;justify-content:center;"><i data-lucide="message-square" class="ic" style="width:16px;height:16px;"></i></div>
-              <div>
-                <p class="s13 w5">Trocas & Conversas</p>
-                <p class="s11 mut">Espaço aberto para compartilhar ideias e pedir apoio</p>
-              </div>
+          <!-- Mensagem Integrante (Fernanda) -->
+          <div style="display:flex;flex-direction:column;align-items:flex-start;max-width:85%;">
+            <div class="row" style="gap:6px;margin-bottom:3px;padding-left:4px;">
+              <span class="s11 w5" style="color:var(--a-ink);">Fernanda Lima</span>
             </div>
-
-            <div class="row" style="gap:12px;padding:8px 0;border-bottom:1px solid var(--a-border);">
-              <div style="width:32px;height:32px;border-radius:10px;background:var(--a-goldsoft);color:var(--a-gold);display:flex;align-items:center;justify-content:center;"><i data-lucide="handshake" class="ic" style="width:16px;height:16px;"></i></div>
-              <div>
-                <p class="s13 w5">Novas Parcerias</p>
-                <p class="s11 mut">Conheça pessoas afins para somar com o seu momento</p>
-              </div>
+            <div class="card s13" style="border-radius:16px 16px 16px 4px;padding:10px 12px;line-height:1.45;background:var(--a-card);">
+              Bom dia! Prazer enorme fazer parte. Estou em São Paulo e à disposição para trocarmos contatos e parcerias!
             </div>
-
-            <div class="row" style="gap:12px;padding:8px 0;">
-              <div style="width:32px;height:32px;border-radius:10px;background:var(--a-goldsoft);color:var(--a-gold);display:flex;align-items:center;justify-content:center;"><i data-lucide="sparkles" class="ic" style="width:16px;height:16px;"></i></div>
-              <div>
-                <p class="s13 w5">Avisos & Encontros</p>
-                <p class="s11 mut">Fique por dentro de tudo o que acontece na rede</p>
-              </div>
-            </div>
-
+            <span class="s10 mut" style="padding-left:6px;margin-top:2px;">09:28</span>
           </div>
 
-          <!-- BOTÃO PARTICIPAR DA CONVERSA -->
-          <div class="card row between" style="padding:12px 16px;border-radius:16px;">
-            <div class="row" style="gap:10px;">
-              <i data-lucide="message-circle" class="ic gold" style="width:18px;height:18px;"></i>
-              <span class="s12 w5">Participar do bate-papo</span>
+          <!-- Mensagem Usuária (Você) -->
+          <div style="display:flex;flex-direction:column;align-items:flex-end;max-width:85%;align-self:flex-end;">
+            <div class="s13" style="background:var(--a-gold);color:#fff;border-radius:16px 16px 4px 16px;padding:10px 12px;line-height:1.45;">
+              Que energia incrível! Muito feliz em estar aqui com vocês.
             </div>
-            <i data-lucide="chevron-right" class="ic mut" style="width:16px;height:16px;"></i>
+            <span class="s10 mut" style="padding-right:6px;margin-top:2px;">09:40 · Enviada ✓</span>
           </div>
 
         </div>
-        <div class="nav"><div><i data-lucide="house" class="ic"></i>Início</div><div><i data-lucide="message-square" class="ic"></i>Feed</div><div><i data-lucide="message-circle" class="ic"></i>Chat</div><div><i data-lucide="sparkles" class="ic"></i>IA</div><div class="on"><i data-lucide="menu" class="ic"></i>Menu</div></div>
+
+        <!-- INPUT REAL DE ENVIAR MENSAGEM DO APP -->
+        <div class="row" style="gap:8px;padding:10px 14px 26px;border-top:1px solid var(--a-border);background:var(--a-card);">
+          <div style="width:36px;height:36px;border-radius:10px;background:var(--a-bg);display:flex;align-items:center;justify-content:center;color:var(--a-muted);"><i data-lucide="paperclip" class="ic"></i></div>
+          <div class="pill" style="flex:1;padding:8px 12px;font-size:12px;">Enviar mensagem na comunidade...</div>
+          <div style="width:36px;height:36px;border-radius:50%;background:var(--a-gold);color:#fff;display:flex;align-items:center;justify-content:center;"><i data-lucide="send" class="ic" style="width:15px;height:15px;"></i></div>
+        </div>
+
         <div class="home-ind"></div>
       </div></div>
     </div>
@@ -366,7 +377,7 @@ html.dark #notes .key{color:#8A6420}
     <div>
       <div class="r eyebrow" style="--d:0"><span class="n">05</span><span class="dash"></span>Agenda</div>
       <h2 class="r title" style="--d:1">Sua agenda,<br><em>sempre em dia.</em></h2>
-      <p class="r lead" style="--d:2">Conectada ao Google e à Apple: confirmou, já aparece no seu celular.</p>
+      <p class="r lead" style="--d:2">Zero atrito na rotina: seus encontros sincronizados em tempo real com o seu Google e Apple Calendar.</p>
       <div class="r keys" style="--d:3"><span>Google Agenda</span><span>Apple Calendar</span><span>Lembretes</span></div>
     </div>
     <div class="visual r" style="--d:2">
@@ -405,7 +416,7 @@ html.dark #notes .key{color:#8A6420}
     <div>
       <div class="r eyebrow" style="--d:0"><span class="n">06</span><span class="dash"></span>Feed</div>
       <h2 class="r title" style="--d:1">Conhecimento<br>que se <em>compartilha.</em></h2>
-      <p class="r lead" style="--d:2">Aprendizados reais de mulheres reais, sem ruído e sem competição.</p>
+      <p class="r lead" style="--d:2">Sem algoritmos de vaidade nem disputa por curtidas: apenas trocas reais de mulheres no campo de batalha.</p>
       <div class="r keys" style="--d:3"><span>Bastidores</span><span>Aprendizados</span><span>Conquistas</span></div>
     </div>
     <div class="visual r" style="--d:2">
@@ -730,7 +741,7 @@ const NOTES = [
   { pre: 'Essa é a primeira tela do seu dia. Em 5 segundos, sem excessos, você enxerga seus encontros, conexões e o movimento da comunidade.', key: 'O app foi feito para trabalhar por vocês, e não para roubar o tempo de vocês.' },
   { pre: 'Aqui estão mulheres que jogam o mesmo jogo que você. Você filtra por setor, por cidade e por especialidade.', key: 'A parceira, a cliente ou a fornecedora que você precisava está a um toque de distância.' },
   { pre: 'A conexão se transforma em negócio aqui. Marcando um café ou uma reunião estratégica, o próprio app sincroniza a agenda.', key: 'Aqui, conversa não é distração. É geração de valor real.' },
-  { pre: 'Aqui não tem divisão complicada nem burocracia. É uma comunidade única e acolhedora, onde você entra em contato direto com todas as outras mulheres.', key: 'É o espaço para trocar experiências reais e saber que você nunca mais vai estar sozinha.' },
+  { pre: 'Essa é a tela da Comunidade: um chat único onde todas as integrantes interagem, tiram dúvidas e conversam todos os dias.', key: 'É aqui que o grupo se encontra e se fortalece no dia a dia.' },
   { pre: 'A agenda é conectada ao seu Google Calendar e Apple Calendar. Confirmou um encontro ou mentoria, está no seu bolso com lembrete.', key: 'Você foca no seu negócio; o app cuida para você não perder nada.' },
   { pre: 'O nosso feed não tem algoritmo de dancinha nem disputa por vaidade. É o campo de batalha real: bastidores, conquistas e trocas sinceras.', key: 'É a força de mulheres que já empreendem impulsionando umas às outras.' },
   { pre: 'A biblioteca reúne ferramentas de execução imediata: modelos de contrato, planilhas de gestão e aulas gravadas direto ao ponto.', key: 'Você não estuda para acumular teoria; você consome para aplicar hoje.' },
